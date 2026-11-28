@@ -6,6 +6,8 @@ import { useAppStore } from '@/store/app-store';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { ColorSpectrumPicker } from '@/components/color-spectrum-picker';
+import { AutocompleteInput } from '@/components/vehicle-autocomplete';
+import { searchManufacturers, searchModels } from '@/lib/vehicle-catalog';
 import { 
   Car, 
   Bike, 
@@ -311,12 +313,16 @@ export default function OnboardingPage() {
                   <label className="block text-xs font-bold uppercase tracking-wider daylight-text-muted mb-1.5">
                     Manufacturer *
                   </label>
-                  <input
-                    type="text"
+                  <AutocompleteInput
                     required
-                    placeholder="e.g. Honda, Maruti, Tata"
+                    placeholder="e.g. Honda, TVS, Maruti"
                     value={manufacturer}
-                    onChange={(e) => setManufacturer(e.target.value)}
+                    onChange={setManufacturer}
+                    suggestions={searchManufacturers(manufacturer).map((m) => ({
+                      label: m,
+                      value: m
+                    }))}
+                    onSelectSuggestion={(opt) => setManufacturer(opt.value)}
                     className="w-full rounded-2xl apple-glass px-4 py-2.5 text-sm daylight-text-main focus:outline-none focus:ring-2 focus:ring-blue-500/40"
                   />
                 </div>
@@ -324,12 +330,33 @@ export default function OnboardingPage() {
                   <label className="block text-xs font-bold uppercase tracking-wider daylight-text-muted mb-1.5">
                     Model *
                   </label>
-                  <input
-                    type="text"
+                  <AutocompleteInput
                     required
-                    placeholder="e.g. Activa 6G, Swift ZXi"
+                    placeholder="e.g. Activa 6G, Jupiter, Swift"
                     value={model}
-                    onChange={(e) => setModel(e.target.value)}
+                    onChange={setModel}
+                    suggestions={searchModels(model, manufacturer).map((item) => ({
+                      label: item.model,
+                      sublabel: `${item.manufacturer} • ${item.type}`,
+                      value: item.model
+                    }))}
+                    onSelectSuggestion={(opt) => {
+                      const matched = searchModels(opt.value, manufacturer).find((i) => i.model === opt.value);
+                      setModel(opt.value);
+                      if (matched) {
+                        if (!manufacturer.trim()) setManufacturer(matched.manufacturer);
+                        const allowedTypes = ['Car', 'Bike', 'Scooter', 'EV', 'Commercial vehicle'] as const;
+                        const mappedType = allowedTypes.includes(matched.type as any)
+                          ? (matched.type as (typeof allowedTypes)[number])
+                          : 'Commercial vehicle';
+                        setVehType(mappedType);
+                        const allowedFuels = ['Petrol', 'Diesel', 'CNG', 'Electric'] as const;
+                        const mappedFuel = allowedFuels.includes(matched.fuelType as any)
+                          ? (matched.fuelType as (typeof allowedFuels)[number])
+                          : 'Petrol';
+                        setFuelType(mappedFuel);
+                      }
+                    }}
                     className="w-full rounded-2xl apple-glass px-4 py-2.5 text-sm daylight-text-main focus:outline-none focus:ring-2 focus:ring-blue-500/40"
                   />
                 </div>

@@ -10,6 +10,8 @@ import { Card, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ColorSpectrumPicker } from '@/components/color-spectrum-picker';
+import { AutocompleteInput } from '@/components/vehicle-autocomplete';
+import { searchManufacturers, searchModels } from '@/lib/vehicle-catalog';
 import type { VehicleType, FuelType } from '@/types';
 import { 
   ArrowLeft, 
@@ -236,11 +238,15 @@ export default function VehicleDetailPage() {
                   <label className="block text-xs font-bold uppercase tracking-wider daylight-text-muted mb-1.5">
                     Manufacturer *
                   </label>
-                  <input
-                    type="text"
+                  <AutocompleteInput
                     required
                     value={editManufacturer}
-                    onChange={(e) => setEditManufacturer(e.target.value)}
+                    onChange={setEditManufacturer}
+                    suggestions={searchManufacturers(editManufacturer).map((m) => ({
+                      label: m,
+                      value: m
+                    }))}
+                    onSelectSuggestion={(opt) => setEditManufacturer(opt.value)}
                     className="w-full rounded-2xl apple-glass px-4 py-2.5 text-sm daylight-text-main focus:outline-none focus:ring-2 focus:ring-blue-500/40"
                   />
                 </div>
@@ -248,11 +254,24 @@ export default function VehicleDetailPage() {
                   <label className="block text-xs font-bold uppercase tracking-wider daylight-text-muted mb-1.5">
                     Model *
                   </label>
-                  <input
-                    type="text"
+                  <AutocompleteInput
                     required
                     value={editModel}
-                    onChange={(e) => setEditModel(e.target.value)}
+                    onChange={setEditModel}
+                    suggestions={searchModels(editModel, editManufacturer).map((item) => ({
+                      label: item.model,
+                      sublabel: `${item.manufacturer} • ${item.type}`,
+                      value: item.model
+                    }))}
+                    onSelectSuggestion={(opt) => {
+                      const matched = searchModels(opt.value, editManufacturer).find((i) => i.model === opt.value);
+                      setEditModel(opt.value);
+                      if (matched) {
+                        if (!editManufacturer.trim()) setEditManufacturer(matched.manufacturer);
+                        setEditType(matched.type);
+                        setEditFuelType(matched.fuelType);
+                      }
+                    }}
                     className="w-full rounded-2xl apple-glass px-4 py-2.5 text-sm daylight-text-main focus:outline-none focus:ring-2 focus:ring-blue-500/40"
                   />
                 </div>

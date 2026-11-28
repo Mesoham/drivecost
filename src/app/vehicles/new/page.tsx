@@ -7,6 +7,8 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { validateIndianRegistration } from '@/lib/calculations';
 import { ColorSpectrumPicker } from '@/components/color-spectrum-picker';
+import { AutocompleteInput } from '@/components/vehicle-autocomplete';
+import { searchManufacturers, searchModels } from '@/lib/vehicle-catalog';
 import { ArrowLeft, Car, ShieldAlert, Sparkles, Check } from 'lucide-react';
 import Link from 'next/link';
 import confetti from 'canvas-confetti';
@@ -241,12 +243,16 @@ export default function NewVehiclePage() {
                 <label className="block text-xs font-semibold daylight-text-sub mb-1">
                   Manufacturer *
                 </label>
-                <input
-                  type="text"
+                <AutocompleteInput
                   required
-                  placeholder="e.g. Maruti, Honda, Tata"
+                  placeholder="e.g. Maruti, Honda, TVS"
                   value={manufacturer}
-                  onChange={(e) => setManufacturer(e.target.value)}
+                  onChange={setManufacturer}
+                  suggestions={searchManufacturers(manufacturer).map((m) => ({
+                    label: m,
+                    value: m
+                  }))}
+                  onSelectSuggestion={(opt) => setManufacturer(opt.value)}
                   className="w-full rounded-2xl apple-glass px-4 py-2.5 text-sm daylight-text-main focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
@@ -255,12 +261,25 @@ export default function NewVehiclePage() {
                 <label className="block text-xs font-semibold daylight-text-sub mb-1">
                   Model *
                 </label>
-                <input
-                  type="text"
+                <AutocompleteInput
                   required
-                  placeholder="e.g. Swift, Activa, Nexon"
+                  placeholder="e.g. Swift, Activa, Jupiter"
                   value={model}
-                  onChange={(e) => setModel(e.target.value)}
+                  onChange={setModel}
+                  suggestions={searchModels(model, manufacturer).map((item) => ({
+                    label: item.model,
+                    sublabel: `${item.manufacturer} • ${item.type}`,
+                    value: item.model
+                  }))}
+                  onSelectSuggestion={(opt) => {
+                    const matched = searchModels(opt.value, manufacturer).find((i) => i.model === opt.value);
+                    setModel(opt.value);
+                    if (matched) {
+                      if (!manufacturer.trim()) setManufacturer(matched.manufacturer);
+                      setType(matched.type);
+                      setFuelType(matched.fuelType);
+                    }
+                  }}
                   className="w-full rounded-2xl apple-glass px-4 py-2.5 text-sm daylight-text-main focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
