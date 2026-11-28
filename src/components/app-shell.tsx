@@ -5,6 +5,7 @@ import { useAppStore } from '@/store/app-store';
 import { Navigation } from '@/components/navigation';
 import { Header } from '@/components/header';
 import { ProUpgradeModal } from '@/components/pro-modal';
+import { TutorialModal } from '@/components/tutorial-modal';
 import { DynamicIsland } from '@/components/dynamic-island';
 import { usePathname, useRouter } from 'next/navigation';
 
@@ -158,6 +159,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Monetization Pro Upgrade Modal */}
       <ProUpgradeModal />
+
+      {/* Interactive App Tutorial Modal */}
+      <TutorialModal />
 
       {/* Reactive Ambient Vehicle Atmosphere Glow */}
       <div 

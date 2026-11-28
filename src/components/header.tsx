@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAppStore } from '@/store/app-store';
 import { maskRegistrationNumber } from '@/lib/calculations';
-import { Bell } from 'lucide-react';
+import { Bell, BookOpen } from 'lucide-react';
 import { ThemeToggle } from './theme-toggle';
 
 export function Header() {
@@ -14,7 +14,8 @@ export function Header() {
     vehicles,
     selectedVehicleId,
     setSelectedVehicleId,
-    reminders
+    reminders,
+    setTutorialOpen
   } = useAppStore();
 
   const dueRemindersCount = reminders.filter(r => r.status === 'due_soon' || r.status === 'overdue').length;
@@ -45,8 +46,18 @@ export function Header() {
           </div>
         </div>
 
-        {/* Right side actions: Theme Toggle, Notification Bell */}
+        {/* Right side actions: Tutorial, Theme Toggle, Notification Bell */}
         <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => setTutorialOpen(true)}
+            className="h-9 px-2.5 sm:px-3 rounded-2xl apple-glass text-xs font-semibold daylight-text-main hover:text-blue-600 dark:hover:text-blue-400 flex items-center gap-1.5 transition-colors cursor-pointer"
+            title="How DriveCost Works (Tutorial)"
+          >
+            <BookOpen className="h-3.5 w-3.5 text-blue-500" />
+            <span className="hidden sm:inline">Tutorial</span>
+          </button>
+
           <ThemeToggle compact />
 
           <Link 

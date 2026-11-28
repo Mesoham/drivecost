@@ -147,6 +147,8 @@ interface AppState {
   // Monetization & Visual Modals
   isProModalOpen: boolean;
   setProModalOpen: (open: boolean) => void;
+  isTutorialOpen: boolean;
+  setTutorialOpen: (open: boolean) => void;
   dynamicAlert: DynamicAlertPayload | null;
   setDynamicAlert: (alert: DynamicAlertPayload | null) => void;
 
@@ -195,9 +197,11 @@ export const useAppStore = create<AppState>((set, get) => ({
   isLoading: true,
   isInitialized: false,
   isProModalOpen: false,
+  isTutorialOpen: false,
   dynamicAlert: null,
 
   setProModalOpen: (open) => set({ isProModalOpen: open }),
+  setTutorialOpen: (open) => set({ isTutorialOpen: open }),
   setDynamicAlert: (alert) => {
     set({ dynamicAlert: alert });
     if (alert) {

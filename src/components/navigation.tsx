@@ -21,7 +21,8 @@ import {
   ExternalLink,
   Check,
   Download,
-  Menu
+  Menu,
+  BookOpen
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAppStore } from '@/store/app-store';
@@ -30,7 +31,7 @@ import { ThemeToggle } from './theme-toggle';
 
 export function Navigation() {
   const pathname = usePathname();
-  const { reminders, settings, setDynamicAlert } = useAppStore();
+  const { reminders, settings, setDynamicAlert, setTutorialOpen } = useAppStore();
   const [showCreatorModal, setShowCreatorModal] = React.useState(false);
   const [showEmailOptions, setShowEmailOptions] = React.useState(false);
   const [emailCopied, setEmailCopied] = React.useState(false);
@@ -225,6 +226,19 @@ export function Navigation() {
               </Link>
             );
           })}
+
+          {/* Tutorial Button */}
+          <button
+            type="button"
+            onClick={() => {
+              if (isMobile) setIsMobileMenuOpen(false);
+              setTutorialOpen(true);
+            }}
+            className="w-full flex items-center gap-3 rounded-2xl px-3.5 py-2 text-xs font-semibold select-none transition-colors duration-200 daylight-text-muted hover:daylight-text-main hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer text-left"
+          >
+            <BookOpen className="h-4 w-4 text-blue-500 shrink-0" />
+            <span>App Tutorial</span>
+          </button>
 
           {/* "Who made this thing ?" Button */}
           <button
