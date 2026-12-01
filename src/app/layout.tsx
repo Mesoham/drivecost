@@ -4,8 +4,33 @@ import { AppShell } from '@/components/app-shell';
 import React, { Suspense } from 'react';
 
 export const metadata: Metadata = {
-  title: 'DriveCost – Know what your vehicle really costs',
-  description: 'Know what your vehicle really costs.',
+  metadataBase: new URL('https://drivecost-nine.vercel.app'),
+  title: 'DriveCost – Know What Your Vehicle Really Costs',
+  description:
+    'Track fuel mileage (km/l), EV charging, servicing, insurance & PUC reminders, and real ₹/km running costs for Indian cars, bikes, and scooters.',
+  openGraph: {
+    type: 'website',
+    url: 'https://drivecost-nine.vercel.app',
+    title: 'DriveCost – Vehicle Expense & Mileage Tracker',
+    description:
+      'Know exactly what your car, bike, or scooter costs per month and per km. Verified full-tank mileage, PUC/Insurance reminders & real-time cloud sync.',
+    siteName: 'DriveCost',
+    images: [
+      {
+        url: '/og-preview.png',
+        width: 1280,
+        height: 800,
+        alt: 'DriveCost Vehicle Expense Tracker Dashboard'
+      }
+    ]
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'DriveCost – Know What Your Vehicle Really Costs',
+    description:
+      'Track fuel mileage (km/l), servicing, insurance & PUC reminders, and true ₹/km costs across phone & desktop.',
+    images: ['/og-preview.png']
+  },
   manifest: '/manifest.json',
   icons: {
     icon: '/icon.svg',

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAppStore } from '@/store/app-store';
 import { ThemeToggle } from '@/components/theme-toggle';
-import { ShieldCheck, RefreshCw, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, RefreshCw, CheckCircle2, Fuel, BarChart3, Bell, Cloud, Download } from 'lucide-react';
 import { auth } from '@/lib/firebase';
 import { GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult } from 'firebase/auth';
 
@@ -191,6 +191,70 @@ export default function LoginPage() {
               <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
               <span>100% private & client-side encrypted vault</span>
             </div>
+          </div>
+        </div>
+
+        {/* Direct Android APK Download + What DriveCost Does Showcase */}
+        <div className="apple-glass p-5 sm:p-6 backdrop-blur-2xl space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-black/10 dark:border-white/10">
+            <div>
+              <h3 className="text-sm font-extrabold daylight-text-main">
+                Why Drivers Use DriveCost
+              </h3>
+              <p className="text-[11px] daylight-text-muted">
+                Built for Indian cars, bikes, scooters, EVs &amp; fleets
+              </p>
+            </div>
+            <a
+              href="https://github.com/Mesoham/drivecost/releases/latest/download/DriveCost.apk"
+              download="DriveCost.apk"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-md transition-transform hover:scale-[1.02] active:scale-[0.98] shrink-0"
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span>Download Android APK</span>
+            </a>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 text-left">
+            <div className="p-3 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/10 space-y-1">
+              <Fuel className="h-4 w-4 text-emerald-500" />
+              <div className="text-xs font-bold daylight-text-main">Verified Mileage</div>
+              <p className="text-[11px] daylight-text-muted leading-snug">
+                True km/l between full-tank fills &amp; EV charging logs.
+              </p>
+            </div>
+            <div className="p-3 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/10 space-y-1">
+              <BarChart3 className="h-4 w-4 text-blue-500" />
+              <div className="text-xs font-bold daylight-text-main">True ₹/km Cost</div>
+              <p className="text-[11px] daylight-text-muted leading-snug">
+                Monthly spend trends across fuel, service, tolls &amp; EMIs.
+              </p>
+            </div>
+            <div className="p-3 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/10 space-y-1">
+              <Bell className="h-4 w-4 text-amber-500" />
+              <div className="text-xs font-bold daylight-text-main">Expiry Alerts</div>
+              <p className="text-[11px] daylight-text-muted leading-snug">
+                PUC, insurance &amp; service reminders by date or km.
+              </p>
+            </div>
+            <div className="p-3 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/10 space-y-1">
+              <Cloud className="h-4 w-4 text-purple-500" />
+              <div className="text-xs font-bold daylight-text-main">Live Cloud Sync</div>
+              <p className="text-[11px] daylight-text-muted leading-snug">
+                Real-time sync between your phone app &amp; laptop.
+              </p>
+            </div>
+          </div>
+
+          <div className="rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 shadow-sm">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/og-preview.png"
+              alt="DriveCost Dashboard Preview"
+              className="w-full h-auto object-cover"
+            />
           </div>
         </div>
 
