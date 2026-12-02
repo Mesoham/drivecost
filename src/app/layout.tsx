@@ -8,6 +8,15 @@ export const metadata: Metadata = {
   title: 'DriveCost – Know What Your Vehicle Really Costs',
   description:
     'Track fuel mileage (km/l), EV charging, servicing, insurance & PUC reminders, and real ₹/km running costs for Indian cars, bikes, and scooters.',
+  keywords: [
+    'vehicle expense tracker India',
+    'car mileage calculator app',
+    'bike fuel tracker',
+    'petrol expense tracker',
+    'PUC insurance reminder app',
+    'cost per km calculator India',
+    'DriveCost'
+  ],
   openGraph: {
     type: 'website',
     url: 'https://drivecost-nine.vercel.app',
