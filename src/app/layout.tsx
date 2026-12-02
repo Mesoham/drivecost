@@ -40,6 +40,9 @@ export const metadata: Metadata = {
       'Track fuel mileage (km/l), servicing, insurance & PUC reminders, and true ₹/km costs across phone & desktop.',
     images: ['/og-preview.png']
   },
+  verification: {
+    google: 'nYXzkMOuO26BafZz-P1rsvjEHkIm0NwgawfJ-XuxUkM'
+  },
   manifest: '/manifest.json',
   icons: {
     icon: '/icon.svg',
