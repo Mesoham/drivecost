@@ -163,18 +163,18 @@ export default function ExpensesListPage() {
                       </span>
                     </div>
 
-                    {/* Wrapped metadata line so nothing gets crushed on mobile */}
-                    <div className="text-xs text-slate-400 flex flex-wrap items-center gap-x-2 gap-y-1 mt-1">
-                      <span>{formatDateIndian(exp.date)}</span>
+                    {/* Wrapped metadata line so all text is fully visible on mobile */}
+                    <div className="text-xs text-slate-400 flex flex-wrap items-center gap-x-2 gap-y-1 mt-1 break-words">
+                      <span className="whitespace-nowrap">{formatDateIndian(exp.date)}</span>
                       {exp.isFullTank && <Badge variant="info">Full Tank</Badge>}
                       {exp.isPartialFill && <Badge variant="outline">Partial</Badge>}
-                      {exp.odometer && <span>• {exp.odometer.toLocaleString('en-IN')} km</span>}
-                      {exp.fuelQuantityLitres && <span>• {exp.fuelQuantityLitres} L</span>}
-                      {exp.merchant && <span className="truncate max-w-[180px]">• {exp.merchant}</span>}
+                      {exp.odometer && <span className="whitespace-nowrap">• {exp.odometer.toLocaleString('en-IN')} km</span>}
+                      {exp.fuelQuantityLitres && <span className="whitespace-nowrap">• {exp.fuelQuantityLitres} L</span>}
+                      {exp.merchant && <span className="break-words">• {exp.merchant}</span>}
                     </div>
 
                     {exp.notes && (
-                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 italic line-clamp-2 sm:truncate sm:max-w-sm">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 italic break-words whitespace-normal">
                         &quot;{exp.notes}&quot;
                       </p>
                     )}

@@ -22,10 +22,10 @@ function ExpenseFormInner() {
   const [vehicleId, setVehicleId] = useState(preselectedVehicleId);
   const [category, setCategory] = useState<ExpenseCategory>(preselectedCategory);
   const [amount, setAmount] = useState('');
-  const [date, setDate] = useState('2026-11-20T12:00');
+  const [date, setDate] = useState(() => getLocalDateTimeInputValue());
 
   useEffect(() => {
-    setDate(new Date().toISOString().slice(0, 16));
+    setDate(getLocalDateTimeInputValue());
   }, []);
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('UPI');
   const [merchant, setMerchant] = useState('');
@@ -174,7 +174,7 @@ function ExpenseFormInner() {
 
       // Reset all fields so adding another expense starts completely blank
       setAmount('');
-      setDate(new Date().toISOString().slice(0, 16));
+      setDate(getLocalDateTimeInputValue());
       setMerchant('');
       setOdometer('');
       setNotes('');
@@ -513,6 +513,11 @@ function ExpenseFormInner() {
       </Card>
     </div>
   );
+}
+
+function getLocalDateTimeInputValue(d = new Date()): string {
+  const offsetMs = d.getTimezoneOffset() * 60000;
+  return new Date(d.getTime() - offsetMs).toISOString().slice(0, 16);
 }
 
 export default function NewExpensePage() {
